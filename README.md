@@ -13,6 +13,30 @@ An AI-powered cross-platform Visual Coding Assistant built with **Google Gemini*
 
 ---
 
+## Download Android APK
+
+Download the installable Android demonstration build from **GitHub Releases**:
+
+- **Release:** [CodeLens AI v1.0.0 (Releases)](https://github.com/itsabijithk/CodeLens-AI/releases/tag/v1.0.0)
+- **Asset filename:** `CodeLens-AI-v1.0.0.apk` *(debug build for college demonstration)*
+- **Version:** `1.0` (`versionCode 1`) • **Package ID:** `com.aistudio.codelens.xkqmpr`
+- **File size:** ~30 MB (`31,453,414` bytes)
+- **SHA-256:** `0d42ce2e69ed734edcc9d726ff55f2386e19244259bafd919c7657ed9ecff7d1`
+
+### Minimum Requirements
+- **Android 7.0 (Nougat, API 24)** or higher
+- **Internet connection** (for Google Sign-In, Cloud Firestore sync, and Gemini AI Logic)
+- **Google account** (for Firebase Authentication via Credential Manager)
+
+### Installation Instructions
+1. Open the [v1.0.0 Releases page](https://github.com/itsabijithk/CodeLens-AI/releases/tag/v1.0.0) on your Android device and download `CodeLens-AI-v1.0.0.apk`.
+2. When prompted, allow **Install unknown apps** for your browser or file manager (**Settings → Apps → Special app access → Install unknown apps**).
+3. Tap the downloaded APK and select **Install**, then launch **CodeLens AI** and sign in with Google.
+
+> **Note:** Because this is a debug build intended for demonstration (no production Play Store upload keystore configured), Android may show a Play Protect warning during sideloading. See [`docs/RELEASE_NOTES_v1.0.0.md`](docs/RELEASE_NOTES_v1.0.0.md) for full release notes.
+
+---
+
 ## Problem Statement
 
 Learners and developers constantly juggle separate tools to inspect unfamiliar code, decode stack traces, transcribe screenshots, visualize control flow, translate snippets between languages, and practice interview problems. Most tools also keep history trapped on a single device.
