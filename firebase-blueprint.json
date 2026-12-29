@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Synchronized CodeLens AI user profile and preferences shared across Android and Web.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID owning this profile." },
+        "displayName": { "type": "string", "description": "User display name (1-80 chars)." },
+        "email": { "type": "string", "description": "User email address (3-254 chars)." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL (<=500 chars)." },
+        "preferredLanguage": { "type": "string", "description": "Default coding language (1-40 chars)." },
+        "skillLevel": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "themeMode": { "type": "string", "enum": ["dark", "light", "system"] },
+        "dailyQuotaLimit": { "type": "integer", "description": "Daily AI request quota (immutable by client)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create/update." }
+      },
+      "required": ["userId", "displayName", "email", "preferredLanguage", "skillLevel", "themeMode", "dailyQuotaLimit", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Saved code project synced between web and Android.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "language": { "type": "string" },
+        "codeSnippet": { "type": "string" },
+        "tags": { "type": "array", "description": "Bounded tag list (<=10 strings)." },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "description", "language", "codeSnippet", "tags", "archived", "createdAt", "updatedAt"]
+    },
+    "Analysis": {
+      "title": "Analysis",
+      "description": "Immutable AI code analysis, explanation, conversion, or screenshot lens result.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "mode": { "type": "string", "enum": ["analyze", "explain", "convert", "screenshot"] },
+        "sourceLanguage": { "type": "string" },
+        "targetLanguage": { "type": "string" },
+        "inputCode": { "type": "string" },
+        "summary": { "type": "string" },
+        "issues": { "type": "array" },
+        "suggestions": { "type": "array" },
+        "convertedCode": { "type": "string" },
+        "complexity": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "mode", "sourceLanguage", "inputCode", "summary", "issues", "suggestions", "complexity", "modelUsed", "createdAt"]
+    },
+    "DebugSession": {
+      "title": "DebugSession",
+      "description": "AI-assisted debugging session with root cause analysis and fix checklist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "language": { "type": "string" },
+        "code": { "type": "string" },
+        "errorMessage": { "type": "string" },
+        "rootCause": { "type": "string" },
+        "steps": { "type": "array" },
+        "fixedCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "language", "code", "errorMessage", "rootCause", "steps", "fixedCode", "status", "createdAt", "updatedAt"]
+    },
+    "Flowchart": {
+      "title": "Flowchart",
+      "description": "Structured flowchart node/edge diagram generated from source code.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "title": { "type": "string" },
+        "language": { "type": "string" },
+        "sourceCode": { "type": "string" },
+        "nodes": { "type": "array" },
+        "edges": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "language", "sourceCode", "nodes", "edges", "createdAt"]
+    },
+    "PracticeSession": {
+      "title": "PracticeSession",
+      "description": "Coding practice challenge and AI evaluation progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "topic": { "type": "string" },
+        "language": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "prompt": { "type": "string" },
+        "userSolution": { "type": "string" },
+        "feedback": { "type": "string" },
+        "score": { "type": "integer" },
+        "status": { "type": "string", "enum": ["in_progress", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "topic", "language", "difficulty", "prompt", "userSolution", "feedback", "score", "status", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "AI Tutor conversation thread synced across platforms.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "lastMessagePreview": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "topic", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "ConversationMessage": {
+      "title": "ConversationMessage",
+      "description": "Single message inside an AI Tutor conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "createdAt"]
+    },
+    "UsageRecord": {
+      "title": "UsageRecord",
+      "description": "Daily per-user AI usage counter keyed as {userId}_{YYYY-MM-DD}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "requestCount": { "type": "integer" },
+        "analysisCount": { "type": "integer" },
+        "debugCount": { "type": "integer" },
+        "flowchartCount": { "type": "integer" },
+        "tutorCount": { "type": "integer" },
+        "screenshotCount": { "type": "integer" },
+        "dailyLimit": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "requestCount", "analysisCount", "debugCount", "flowchartCount", "tutorCount", "screenshotCount", "dailyLimit", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and synced settings."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Saved coding projects."
+    },
+    "/analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/Analysis" },
+      "description": "Code analysis, explanation, conversion, and screenshot lens records."
+    },
+    "/debug_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/DebugSession" },
+      "description": "Debugging sessions and fix steps."
+    },
+    "/flowcharts/{flowchartId}": {
+      "schema": { "$ref": "#/entities/Flowchart" },
+      "description": "Generated code flowcharts."
+    },
+    "/practice_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PracticeSession" },
+      "description": "Coding practice exercises and progress."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "AI Tutor conversation metadata."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ConversationMessage" },
+      "description": "Ordered messages in an AI Tutor conversation."
+    },
+    "/usage/{usageId}": {
+      "schema": { "$ref": "#/entities/UsageRecord" },
+      "description": "Daily AI request counters per user."
+    }
+  }
+}

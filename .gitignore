@@ -1,0 +1,57 @@
+# Android / Gradle build outputs
+*.iml
+.gradle/
+.kotlin/
+/build/
+build/
+app/build/
+.build-outputs/
+/captures/
+.externalNativeBuild/
+.cxx/
+.android-preview/
+
+# IDE & OS files
+/.idea/caches/
+/.idea/libraries/
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+Thumbs.db
+
+# Local configuration & secrets (NEVER commit)
+local.properties
+/local.properties
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+*service-account*.json
+*credentials*.json
+*.pem
+*.p12
+
+# Signing keystores & exported keys (NEVER commit)
+*.jks
+*.keystore
+debug.keystore
+debug.keystore.base64
+my-upload-key.jks
+
+# Web build artifacts
+node_modules/
+web/node_modules/
+web/dist/
+dist/
+
+# Firebase & debug logs
+.firebase/
+*-debug.log
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*.log
